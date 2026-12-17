@@ -72,6 +72,9 @@ Above `BEGIN`, the block carries a short note telling a first-time recipient wha
 > [!IMPORTANT]
 > Without `age`, fusho falls back to RSA through `openssl`. That path cannot encrypt to an Ed25519 key and caps a message at 470 bytes. Most GitHub accounts publish Ed25519 keys, so install `age`.
 
+> [!NOTE]
+> fusho encrypts to SSH keys, which age treats as legacy non-post-quantum recipients. age 1.4 and newer warn about that on every use, so fusho sets `AGE_PQC_WARNINGS=SILENCE_I_KNOW_ITS_NOT_SAFE` for its own age calls. A message sent with fusho is not protected against a future quantum computer.
+
 ### Install
 
 ```bash

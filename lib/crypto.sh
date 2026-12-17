@@ -22,7 +22,7 @@ fusho_encrypt_age() {
   fusho_ea2_selected="$1"
   fusho_ea2_plaintext="$2"
   fusho_ea2_ciphertext="$3"
-  if ! age -R "${fusho_ea2_selected}" -o "${fusho_ea2_ciphertext}" <"${fusho_ea2_plaintext}" 2>/dev/null; then
+  if ! AGE_PQC_WARNINGS="${FUSHO_AGE_PQC_WARNINGS}" age -R "${fusho_ea2_selected}" -o "${fusho_ea2_ciphertext}" <"${fusho_ea2_plaintext}" 2>/dev/null; then
     fusho_die "age failed to encrypt the message."
   fi
 }
@@ -54,7 +54,7 @@ fusho_encrypt_openssl() {
 fusho_decrypt_age() {
   fusho_da_identity="$1"
   fusho_da_ciphertext="$2"
-  if ! age -d -i "${fusho_da_identity}" "${fusho_da_ciphertext}"; then
+  if ! AGE_PQC_WARNINGS="${FUSHO_AGE_PQC_WARNINGS}" age -d -i "${fusho_da_identity}" "${fusho_da_ciphertext}"; then
     fusho_die "decryption failed. the message may be corrupt, altered, or addressed to a different key."
   fi
 }

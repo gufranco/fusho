@@ -61,6 +61,23 @@ wait_until_empty() {
   [[ "${output}" =~ valid\ until\ [0-9]{10}\. ]]
 }
 
+@test "reading hides the age post-quantum warning that age 1.4 prints" {
+  # Arrange
+  local real_age
+  "${FUSHO_BIN}" send alice 'quiet' --no-clipboard >"${WORK}/quiet" 2>/dev/null
+  real_age="$(command -v age)"
+  shim age "if [[ \"\${AGE_PQC_WARNINGS:-}\" != SILENCE_I_KNOW_ITS_NOT_SAFE ]]; then echo 'age: warning: the encrypted file could be decrypted by a future quantum computer' >&2; fi
+exec '${real_age}' \"\$@\""
+
+  # Act
+  run env PATH="${SHIMS}:${PATH}" "${FUSHO_BIN}" read "${WORK}/quiet"
+
+  # Assert
+  assert_status 0
+  assert_output_lacks "quantum"
+  assert_output_contains "quiet"
+}
+
 @test "runs when bash has local disabled" {
   # Arrange
   local no_local="${WORK}/no-local.bash"
