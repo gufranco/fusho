@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.3](https://github.com/gufranco/fusho/compare/v3.1.2...v3.1.3) (2026-12-18)
+
+### Bug Fixes
+
+* **deps:** bump cross-spawn and semver ([c067633](https://github.com/gufranco/fusho/commit/c0676337099e4ac975b0f61caba50dd1195b32c6))
+* silence the age post-quantum warning ([3d3b56d](https://github.com/gufranco/fusho/commit/3d3b56d4651b084c107d3c09ba266d342ff40f7e))
+
 ## [3.1.2](https://github.com/gufranco/fusho/compare/v3.1.1...v3.1.2) (2026-11-11)
 
 

@@ -3,7 +3,7 @@
 # shellcheck source=SCRIPTDIR/state.sh
 . "${FUSHO_LIB:?}/state.sh"
 
-FUSHO_VERSION="3.1.2"
+FUSHO_VERSION="3.1.3"
 
 fusho_version() {
   printf '%s\n' "${FUSHO_VERSION}"
