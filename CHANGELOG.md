@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.1.4](https://github.com/gufranco/fusho/compare/v3.1.3...v3.1.4) (2026-12-31)
+
+### Bug Fixes
+
+* **coverage:** track quotes in long awk blocks ([#32](https://github.com/gufranco/fusho/issues/32)) ([c580b33](https://github.com/gufranco/fusho/commit/c580b3384c0671d3005f9bc3e31c714baca53205))
+
 ## [3.1.3](https://github.com/gufranco/fusho/compare/v3.1.2...v3.1.3) (2026-12-18)
 
 ### Bug Fixes
